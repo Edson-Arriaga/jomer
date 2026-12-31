@@ -6,7 +6,7 @@ export default function OurCollections() {
   return (
     <section className="bg-cover bg-center pt-8 lg:pb-10 relative">
       <div className="flex justify-center mb-16 mt-2">
-        <AnimatedHeading persistKey='our-collections'>Our Collections</AnimatedHeading>
+        <AnimatedHeading>Our Collections</AnimatedHeading>
       </div>
 
       <div className="grid mb-8 mx-auto gap-10 px-5 grid-cols-2 xs:px-20 sm:px-10 sm:grid-cols-3 md:px-16 lg:px-8 md:grid-cols-3 lg:grid-cols-6 gap-y-30">

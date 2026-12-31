@@ -14,7 +14,7 @@ export default function Hero() {
     useEffect(() => console.log(pathname, [pathname]))
 
     return (
-        <section>
+        <section className="relative overflow-x-clip">
             {/* Logo */}
             {width > 1024 ? (
                 <img
