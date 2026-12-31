@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 export default function Header() {
-    
     const pathname = usePathname();
       
     useEffect(() => {
@@ -33,11 +32,11 @@ export default function Header() {
             >Home</Link>
 
             <Link
-                href="/catalogue"
+                href="/catalog"
                 className={`hover:scale-105 transition
-                ${pathname === "/catalogue" ? "text-black font-bold scale-110" : "text-gray-500 hover:text-black"}
+                ${pathname === "/catalog" ? "text-black font-bold scale-110" : "text-gray-500 hover:text-black"}
                 `}
-            >Catalogue</Link>
+            >Catalog</Link>
 
             <Link
                 href="/about-us"
@@ -49,10 +48,18 @@ export default function Header() {
                 className={`hover:scale-105 transition ${pathname === "/contact" ? "text-black font-bold scale-110" : "text-gray-500 hover:text-black"}`}
             >Contact</Link>
         </nav>
-        <div className="flex gap-2">
-            <img className="cursor-pointer hover:scale-110 transition" src="/images/icons/instagram-icon.svg" alt="Instagram" width={45} height={45}/>
-            <img className="cursor-pointer hover:scale-110 transition" src="/images/icons/facebook-icon.svg" alt="Facebook" width={45} height={45}/>
-            <img className="cursor-pointer hover:scale-110 transition" src="/images/icons/heart-empty.svg" alt="Favorites" width={45} height={45}/>
+        <div className="flex gap-2 items-center">
+            <Link href={'https://www.instagram.com/jomer.mx/'} className="cursor-pointer hover:scale-110 transition">
+                <img src="/images/icons/instagram-icon.svg" alt="Instagram" width={45} height={45}/>
+            </Link>
+
+            <Link href={"https://www.facebook.com/Jomeroficial/"} className="cursor-pointer hover:scale-110 transition">
+                <img src="/images/icons/facebook-icon.svg" alt="Facebook" width={45} height={45}/>
+            </Link>
+
+            <Link href={"/favorites"} className="cursor-pointer hover:scale-110 transition">
+                <img src="/images/icons/heart-empty.svg" alt="Favorites" width={45} height={45}/>
+            </Link>
         </div>
     </header>
   )
