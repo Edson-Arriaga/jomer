@@ -41,7 +41,7 @@ export default function AnimatedHeading({children}: {children: React.ReactNode})
   }, []);
 
   return (
-    <h2 ref={titleRef} className="text-5xl tracking-wider lg:text-6xl">
+    <h2 ref={titleRef} className="text-5xl tracking-wider lg:text-6xl uppercase">
       {children}
     </h2>
   );
