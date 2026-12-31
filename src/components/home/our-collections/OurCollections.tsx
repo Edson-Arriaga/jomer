@@ -5,7 +5,7 @@ import AnimatedHeading from '@/components/animations/AnimatedHeading';
 export default function OurCollections() {
   return (
     <section className="bg-cover bg-center py-8 relative">
-      <div className="flex justify-center mb-16 mt-2">
+      <div className="ml-12 mb-10">
         <AnimatedHeading>Our Collections</AnimatedHeading>
       </div>
 
@@ -58,7 +58,6 @@ export default function OurCollections() {
             rotate="rotate-6"
           />
         </Link>
-
       </div>
     </section>
   );
