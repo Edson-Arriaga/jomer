@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link";
@@ -24,11 +25,11 @@ export default function Footer() {
                 />
             </div>
             <div className='flex flex-col justify-center items-center gap-5 text-center'>
-                <Link href={'/'}>Preguntas frecuentes</Link>
-                <Link href={'/'}>Terminos y condiciones</Link>
+                <Link href={'/'}>Frequently Asked Questions</Link>
+                <Link href={'/'}>Terms and Conditions</Link>
             </div>
             <div className='flex flex-col justify-center items-center gap-5'>
-                <p className='text-sm'>Desarrollada por: <span className='text-blue-400 font-black'>Edson Arriaga</span>{' '}{year}</p>
+                <p className='text-sm'>Developed by: <span className='text-blue-400 font-black'>Edson Arriaga</span>{' '}{year}</p>
             </div>
         </footer>
     )
