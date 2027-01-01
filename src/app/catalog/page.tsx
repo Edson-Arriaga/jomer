@@ -1,7 +1,11 @@
+import AnimatedHeading from "@/components/animations/AnimatedHeading";
+
 export default function page() {
   return (
-    <div>
-      catalogue
-    </div>
+    <main>
+      <div className="flex justify-center my-10 ">
+        <AnimatedHeading>Catalog</AnimatedHeading>
+      </div>
+    </main>
   )
 }
