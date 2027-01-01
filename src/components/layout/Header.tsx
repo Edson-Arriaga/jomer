@@ -12,7 +12,7 @@ export default function Header() {
     }, [pathname]);
     
     return (
-    <header className="flex justify-between px-10 h-[85px] overflow-hidden">
+    <header className="flex justify-between px-10 h-[85px] overflow-hidden shadow-lg">
         <div className="items-center justify-center flex">
             <img
                 className="cursor-pointer hover:scale-105 transition object-contain"
