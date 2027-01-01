@@ -3,6 +3,7 @@ import { Sulphur_Point } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import QueryProvider from "@/components/providers/QueryProvider";
 
 const sulphurPoint = Sulphur_Point({
   weight: ["300", "400", "700"],
@@ -15,16 +16,20 @@ export const metadata: Metadata = {
   description: "Jewelry web app",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="es"
       className={`${sulphurPoint.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col justify-between">
-        <Header />
-        {children}
-        <Footer/>
+        <QueryProvider>
+          <Header />
+          {children}
+          <Footer />
+        </QueryProvider>
       </body>
     </html>
   );

@@ -1,45 +1,48 @@
 import { useState } from "react"
+import type { PieceCategory } from "@/types"
 
 export default function CustomizationForm() {
-    
-    const [category, setCategory] = useState('')
-    const [budget, setbudget] = useState(false)
+
+    const [category, setCategory] = useState<PieceCategory | ''>('')
+    const [budget, setBudget] = useState(false)
 
     return (
         <form
-            className="mx-auto sm:w-full max-w-screen-sm shadow-lg grid grid-cols-1 gap-5 p-10 px-5 sm:px-10 pt-5 mb-20 rounded-xl sm:grid-cols-2 bg-white border border-y-[1.5rem] border-y-black"
+            className="mx-auto sm:w-full max-w-screen-sm shadow-lg grid grid-cols-1 mt-10 gap-5 p-10 px-5 sm:px-10 pt-5 mb-20 rounded-xl sm:grid-cols-2 bg-white border border-y-[1.5rem] border-y-black"
             action="https://formsubmit.co/db8e06899d780c750f034f6f69c58e8f"
             method="POST"
             encType="multipart/form-data"
         >
             <div className="sm:col-span-2">
-                <h2 className="flex items-center text-[1.15rem] font-bold"><>Ingresa las características de tu pieza deseada:</></h2>
-                <p>Crearemos la pieza <span className="text-red-500 uppercase font-bold text-[0.95rem]">ideal para ti </span>a corde a tus necesidades.</p>
+                <h2 className="flex items-center text-[1.15rem] font-bold">Enter the details of your desired piece:</h2>
+                <p>We'll create the <span className="text-red-500 uppercase font-bold text-[0.95rem]">perfect piece for you </span>according to your needs.</p>
             </div>
 
             <select
                 className="shadow-inner w-full rounded-md bg-gray-100 p-2 py-3 border-l-4 border-black"
-                onChange={e => setCategory(e.target.value)}
-                defaultValue=""
+                name="pieceType"
+                onChange={e => setCategory(e.target.value as PieceCategory | '')}
+                value={category}
+                required
             >
-                <option value="" disabled className='opacity-55'>-- Tipo de pieza --</option>
-                <option value="cadena">Cadena</option>
-                <option value="esclava">Esclava</option>
-                <option value="aretes">Aretes</option>
-                <option value="anilloDeCompromiso">Anillo de Compromiso</option>
-                <option value="argollasDeMatrimonio">Argollas de matrimonio</option>
-                <option value="dije">Dije</option>
-                <option value="anillo">Anillo</option>
+                <option value="" disabled className='opacity-55'>-- Piece Type --</option>
+                <option value="chain">Chain</option>
+                <option value="cuffBracelet">Cuff Bracelet</option>
+                <option value="earrings">Earrings</option>
+                <option value="engagementRing">Engagement Ring</option>
+                <option value="weddingBandSet">Wedding Band Set</option>
+                <option value="pendant">Pendant</option>
+                <option value="ring">Ring</option>
             </select>
 
-            {category === 'anillo' || category === 'anilloDeCompromiso' || category === 'argollasDeMatrimonio' ? (
+            {category === 'ring' || category === 'engagementRing' || category === 'weddingBandSet' ? (
                     <div className="flex gap-2">
                         <select
                             className="shadow-inner w-full h-10 p-3 rounded-md bg-gray-100 border-l-4 border-black"
                             defaultValue=""
-                            name="medida"
+                            name="size"
                         >
-                            <option value="" disabled className='opacity-55'>{category === 'argollasDeMatrimonio' ? 'Med. 1' : '-- Medida --'}</option>
+                            <option value="" disabled className='opacity-55'>{category === 'weddingBandSet' ? 'Size 1' : '-- Ring Size --'}</option>
                             <option value="4">4</option>
                             <option value="4.5">4.5</option>
                             <option value="5">5</option>
@@ -58,14 +61,14 @@ export default function CustomizationForm() {
                             <option value="11.5">11.5</option>
                             <option value="12">12</option>
                         </select>
-                
-                        {category === 'argollasDeMatrimonio' && (
+
+                        {category === 'weddingBandSet' && (
                             <select
                                 className="shadow-inner w-full p-3 h-10 rounded-md bg-gray-100 border-l-4 border-black"
                                 defaultValue=""
-                                name="medida2"
+                                name="size2"
                             >
-                                <option value="" disabled className='opacity-55'>Med. 2</option>
+                                <option value="" disabled className='opacity-55'>Size 2</option>
                                 <option value="4">4</option>
                                 <option value="4.5">4.5</option>
                                 <option value="5">5</option>
@@ -88,63 +91,63 @@ export default function CustomizationForm() {
                     </div>
                 ) : (
                     <>
-                        {category === 'esclava' || category === 'cadena' || category === 'dije'? (
+                        {category === 'cuffBracelet' || category === 'chain' || category === 'pendant' ? (
                                 <input
                                     type="number"
                                     className="shadow-inner w-full p-2 h-10 rounded-md bg-gray-100 border-l-4 border-black"
-                                    placeholder="Medida en cm. Ej. 23, 30, 21."
-                                    name="medida"
+                                    placeholder="Size in cm. E.g. 23, 30, 21."
+                                    name="size"
                                 />
                             ) : (
                                 <input
                                     type="text"
                                     className="shadow-inner w-full p-2 h-10 rounded-md bg-gray-100"
-                                    placeholder={category === '' ? 'Medida' : 'Unitalla'}
-                                    name="medida"
+                                    placeholder={category === '' ? 'Size' : 'One Size'}
+                                    name="size"
                                     disabled
                                 />
                         )}
                     </>
                 )} 
-        
+
 
             <div className="containerRadio containerRadioCustomization font-black mt-5 uppercase">
-                <h3 className="text-center uppercase mb-4 col-span-2 text-lg">Kilataje</h3>
+                <h3 className="text-center uppercase mb-4 col-span-2 text-lg">Gold Purity</h3>
                 <label className="flex justify-center sm:justify-normal">
-                    <input type="radio" name="kilataje" value="10K"/>
-                    <span className="font-black before:bg-amber-100">10k</span>
+                    <input type="radio" name="goldPurity" value="10K"/>
+                    <span className="font-black before:bg-amber-100">10K</span>
                 </label>
                 <label className="flex justify-center sm:justify-normal">
-                    <input type="radio" name="kilataje" value="12K"/>
-                    <span className="font-black before:bg-amber-200">12k</span>
+                    <input type="radio" name="goldPurity" value="12K"/>
+                    <span className="font-black before:bg-amber-200">12K</span>
                 </label>
                 <label className="flex justify-center sm:justify-normal">
-                    <input type="radio" name="kilataje" value="14K"/>
-                    <span className="font-black before:bg-amber-300">14k</span>
+                    <input type="radio" name="goldPurity" value="14K"/>
+                    <span className="font-black before:bg-amber-300">14K</span>
                 </label>
                 <label className="flex justify-center sm:justify-normal">
-                    <input type="radio" name="kilataje" value="18K"/>
-                    <span className="font-black before:bg-amber-400">18k</span>
+                    <input type="radio" name="goldPurity" value="18K"/>
+                    <span className="font-black before:bg-amber-400">18K</span>
                 </label>
             </div>
 
             <div className="sm:col-span-1 containerRadio containerRadioCustomization justify-center font-black mt-5 uppercase">
-                <h3 className="text-center uppercase mb-4 col-span-2 text-lg">Color De Oro</h3>
+                <h3 className="text-center uppercase mb-4 col-span-2 text-lg">Gold Color</h3>
                 <label className="flex justify-center sm:justify-normal">
-                    <input type="radio" name="colorDeOro" value="Amarillo"/>
-                    <span className="font-black before:bg-amber-200">Amarillo</span>
+                    <input type="radio" name="goldColor" value="Yellow"/>
+                    <span className="font-black before:bg-amber-200">Yellow</span>
                 </label>
                 <label className="flex justify-center sm:justify-normal">
-                    <input type="radio" name="colorDeOro" value="Blanco"/>
-                    <span className="font-black">Blanco<p className="text-transparent">....</p></span>
+                    <input type="radio" name="goldColor" value="White"/>
+                    <span className="font-black">White<p className="text-transparent">....</p></span>
                 </label>
                 <label className="flex justify-center sm:justify-normal">
-                    <input type="radio" name="colorDeOro" value="Rosa"/>
-                    <span className="font-black before:bg-rose-300">Rosa<p className="text-transparent">...........</p></span>
+                    <input type="radio" name="goldColor" value="Rose"/>
+                    <span className="font-black before:bg-rose-300">Rose<p className="text-transparent">...........</p></span>
                 </label>
                 <label className="flex justify-center sm:justify-normal">
-                    <input type="radio" name="colorDeOro" value="Florentino"/>
-                    <span className="font-black before:bg-florentine">Florentino</span>
+                    <input type="radio" name="goldColor" value="Florentine"/>
+                    <span className="font-black before:bg-florentine">Florentine</span>
                 </label>
             </div>
 
@@ -158,18 +161,18 @@ export default function CustomizationForm() {
 
             <textarea
                 className="shadow-inner w-full p-2 rounded-md bg-gray-100 no-resize sm:col-span-2 border-l-4 border-black"
-                placeholder="Detalles adicionales de la pieza: "
-                name="detalles"
+                placeholder="Additional details about your desired piece:"
+                name="details"
                 rows={3}
                 required
             ></textarea>
 
             <div className="h-full sm:col-span-2 mt-2 flex flex-col justify-center items-center">
-                <label htmlFor="image" className="text-center uppercase mb-4 font-bold">Sube una imagen de la pieza a recrear:</label>
+                <label htmlFor="image" className="text-center uppercase mb-4 font-bold">Upload an image of the piece you want us to recreate:</label>
                 <input 
                     type="file" 
                     id="image"
-                    name="imagen"
+                    name="image"
                     accept="image/png, image/jpeg"
                     className="pl-14"
                     required
@@ -178,44 +181,45 @@ export default function CustomizationForm() {
 
             <div className="sm:col-span-2 gap-10 redio">
                 <div className="containerRadio">
-                    <h3 className="text-center uppercase mb-4 mt-5 font-black col-span-2">¿Tienes un presupuesto en mente?</h3>
+                    <h3 className="text-center uppercase mb-4 mt-5 font-black col-span-2">Do you have a budget in mind?</h3>
                     <label className="flex items-center col-span-2">
                         <input 
                             type="radio"
-                            name="presupuesto"
-                            value="si"
-                            onChange={() => setbudget(true)}
+                            name="budgetOption"
+                            value="yes"
+                            onChange={() => setBudget(true)}
                         />
-                        <span className="font-black">Si</span>
-                        <p className="text-red-600 font-black text-sm pl-2">*Adaptaremos la pieza a tu presupuesto.</p>
+                        <span className="font-black">Yes</span>
+                        <p className="text-red-600 font-black text-sm pl-2">*We'll customize the piece to fit your budget.</p>
                     </label>
                     <label className="flex items-center col-span-2">
                         <input 
                             type="radio"
-                            name="presupuesto"
+                            name="budgetOption"
                             value="no"
-                            onChange={() => setbudget(false)}
+                            onChange={() => setBudget(false)}
                         />
                         <span className="font-black">No</span>
-                        <p className="text-red-600 font-black text-sm pl-2">*Recrearemos la pieza lo más idéntica posible.</p>
+                        <p className="text-red-600 font-black text-sm pl-2">*We'll recreate the piece as accurately as possible.</p>
                     </label>
                 </div>
-                
+
                 <input 
                     type="number"
                     className={budget ? "shadow-inner w-full p-2 border-l-4 border-black rounded-md bg-gray-100 block mt-4" : "hidden"}
-                    placeholder="Presupuesto"
-                    name="presupuesto"
-                    required
+                    placeholder="Budget"
+                    name="budget"
+                    required={budget}
+                    disabled={!budget}
                 />
             </div>
 
             <div className="sm:col-span-2 flex justify-center">
                 <button 
                     type="submit"
-                    className="shadow hover:shadow-inner hover:bg-gray-800 ease transition-colors py-2 px-8 rounded-xl bg-black text-balck uppercase text-white"
+                    className="shadow hover:shadow-inner hover:bg-gray-800 ease transition-colors py-2 px-8 rounded-xl bg-black uppercase text-white"
                 >
-                Enviar
+                Submit
                 </button>
             </div>
 
