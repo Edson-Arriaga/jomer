@@ -9,7 +9,7 @@ export default function OurCollections() {
         <AnimatedHeading>Our Collections</AnimatedHeading>
       </div>
 
-      <div className="grid mb-8 mx-auto gap-10 px-5 grid-cols-2 xs:px-20 sm:px-10 sm:grid-cols-3 md:px-16 lg:px-8 md:grid-cols-3 lg:grid-cols-6 gap-y-30">
+      <div className="grid mb-8 mx-auto gap-10 px-5 grid-cols-2 sm:px-10 sm:grid-cols-3 md:px-16 lg:px-8 md:grid-cols-3 lg:grid-cols-6 gap-y-30">
 
         <Link href="catalog?category=chain">
           <CategoryCard
